@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Chick & Rolls – Order Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0F0800;--surface:#1C1005;--surface2:#271608;
+  --orange:#F26419;--orange2:#D94F00;--yellow:#FFD166;
+  --green:#06D6A0;--red:#EF233C;--text:#FFF3E0;
+  --muted:#C49A6C;--border:rgba(242,100,25,0.18);--card:#1E1206;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* NAV */
+.topbar{position:sticky;top:0;z-index:200;background:rgba(15,8,0,0.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:14px 24px;gap:16px;}
+.logo{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:800;color:var(--yellow);}
+.logo span{color:var(--orange);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);padding:8px 14px;border-radius:30px;}
+.search-box input{background:transparent;border:none;outline:none;color:var(--text);font-family:'Nunito',sans-serif;font-size:0.88rem;width:160px;}
+.search-box input::placeholder{color:var(--muted);}
+.cart-btn{background:var(--orange);color:#fff;border:none;padding:10px 20px;border-radius:30px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;display:flex;align-items:center;gap:8px;transition:background 0.2s,transform 0.15s;}
+.cart-btn:hover{background:var(--orange2);transform:scale(1.03);}
+.cart-count{background:var(--yellow);color:var(--bg);width:20px;height:20px;border-radius:50%;font-size:0.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#3D1500,#1C0800 60%,#0F0800);padding:40px 24px 32px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'🍗';position:absolute;right:-20px;top:-20px;font-size:160px;opacity:0.07;transform:rotate(-15deg);}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(28px,6vw,52px);font-weight:800;color:var(--yellow);}
+.hero p{color:var(--muted);margin-top:8px;font-size:0.95rem;}
+.hero-tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;}
+.hero-tag{background:rgba(242,100,25,0.15);border:1px solid rgba(242,100,25,0.3);color:var(--orange);font-size:0.78rem;font-weight:700;padding:5px 14px;border-radius:20px;}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 130px);}
+.sidebar{width:210px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto;padding:16px 0;}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--orange2);}
+.sidebar-label{font-size:0.68rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:0 16px 10px;}
+.cat-btn{display:flex;align-items:center;gap:8px;width:100%;padding:11px 16px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-family:'Nunito',sans-serif;font-size:0.86rem;font-weight:600;text-align:left;transition:all 0.18s;border-left:3px solid transparent;}
+.cat-btn:hover{background:rgba(242,100,25,0.07);color:var(--text);}
+.cat-btn.active{background:rgba(242,100,25,0.12);color:var(--orange);border-left-color:var(--orange);}
+.cat-count{margin-left:auto;background:var(--surface2);font-size:0.7rem;padding:2px 7px;border-radius:8px;color:var(--muted);}
+
+/* MENU */
+.menu-main{flex:1;padding:22px;}
+.filter-bar{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap;}
+.veg-toggle{display:flex;align-items:center;gap:7px;background:var(--surface2);border:1px solid var(--border);padding:7px 14px;border-radius:30px;cursor:pointer;font-size:0.8rem;font-weight:700;color:var(--muted);transition:all 0.2s;user-select:none;}
+.veg-toggle.on{border-color:var(--green);color:var(--green);background:rgba(6,214,160,0.08);}
+.vdot{width:9px;height:9px;border-radius:50%;background:var(--green);}
+.cat-section{margin-bottom:38px;}
+.cat-title{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:800;color:var(--yellow);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.cat-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;}
+.item-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;transition:all 0.2s;}
+.item-card:hover{border-color:rgba(242,100,25,0.4);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.4);}
+.item-left{flex:1;}
+.vi{width:11px;height:11px;border:1.5px solid var(--green);border-radius:2px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:5px;}
+.vi::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);}
+.nvi{width:11px;height:11px;border:1.5px solid #E74C3C;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:5px;}
+.nvi::after{content:'';width:5px;height:5px;border-radius:50%;background:#E74C3C;}
+.iname{font-weight:700;font-size:0.9rem;color:var(--text);line-height:1.4;}
+.iprice{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--yellow);margin-top:7px;}
+.add-btn{background:transparent;border:1.5px solid var(--orange);color:var(--orange);padding:6px 16px;border-radius:20px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.8rem;transition:all 0.18s;white-space:nowrap;}
+.add-btn:hover{background:var(--orange);color:#fff;}
+.qty-ctl{display:flex;align-items:center;background:var(--surface2);border:1.5px solid var(--orange);border-radius:20px;overflow:hidden;}
+.qbtn{background:transparent;border:none;color:var(--orange);width:28px;height:28px;cursor:pointer;font-size:1rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.qbtn:hover{background:rgba(242,100,25,0.2);}
+.qnum{font-family:'Syne',sans-serif;font-weight:800;font-size:0.88rem;color:var(--yellow);min-width:22px;text-align:center;}
+
+/* CART DRAWER */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.72);z-index:300;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(420px,100vw);background:var(--surface);border-left:1px solid var(--border);z-index:301;display:flex;flex-direction:column;transform:translateX(100%);transition:transform 0.3s cubic-bezier(.4,0,.2,1);}
+.drawer.open{transform:translateX(0);}
+.drawer-hdr{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.drawer-hdr h2{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;color:var(--yellow);}
+.xbtn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.xbtn:hover{border-color:var(--orange);color:var(--orange);}
+.cart-body{flex:1;overflow-y:auto;padding:14px 22px;}
+.cart-empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px;color:var(--muted);}
+.cart-empty-state .ei{font-size:3.2rem;}
+.cart-item-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);}
+.cin{flex:1;font-size:0.88rem;font-weight:700;color:var(--text);}
+.cip{font-family:'Syne',sans-serif;font-weight:800;color:var(--yellow);font-size:0.88rem;min-width:52px;text-align:right;}
+.drawer-foot{padding:18px 22px;border-top:1px solid var(--border);}
+.srow{display:flex;justify-content:space-between;font-size:0.86rem;color:var(--muted);margin-bottom:7px;}
+.srow.tot{font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:var(--yellow);border-top:1px solid var(--border);padding-top:11px;margin-top:3px;}
+.checkout-btn{width:100%;background:var(--orange);color:#fff;border:none;padding:15px;border-radius:10px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:800;font-size:0.96rem;transition:background 0.2s;margin-top:10px;}
+.checkout-btn:hover{background:var(--orange2);}
+.checkout-btn:disabled{background:var(--surface2);color:var(--muted);cursor:not-allowed;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:400;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;padding:14px;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;width:100%;max-width:500px;transform:scale(0.95);transition:transform 0.3s;overflow:hidden;max-height:93vh;display:flex;flex-direction:column;}
+.modal-overlay.open .modal{transform:scale(1);}
+.modal-hdr{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.modal-hdr h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--yellow);}
+.modal-body{padding:20px 22px;overflow-y:auto;flex:1;}
+.modal-body::-webkit-scrollbar{width:3px;}
+.modal-body::-webkit-scrollbar-thumb{background:var(--orange2);}
+.mstep{display:none;}
+.mstep.active{display:block;}
+
+/* STEPS */
+.step-bar{display:flex;align-items:center;margin-bottom:20px;}
+.sdot{width:25px;height:25px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;color:var(--muted);flex-shrink:0;transition:all 0.3s;}
+.sdot.active{border-color:var(--orange);background:var(--orange);color:#fff;}
+.sdot.done{border-color:var(--green);background:var(--green);color:#fff;}
+.sline{flex:1;height:2px;background:var(--border);transition:background 0.3s;}
+.sline.done{background:var(--green);}
+
+/* FORMS */
+.fg{margin-bottom:14px;}
+.fg label{display:block;font-size:0.7rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.fg input{width:100%;background:var(--surface2);border:1.5px solid var(--border);color:var(--text);padding:11px 13px;border-radius:8px;font-family:'Nunito',sans-serif;font-size:0.88rem;outline:none;transition:border-color 0.2s;}
+.fg input:focus{border-color:var(--orange);}
+.fg input.err{border-color:var(--red)!important;background:rgba(239,35,60,0.05);}
+.fg input.ok{border-color:var(--green)!important;}
+.ferr{font-size:0.72rem;color:var(--red);margin-top:4px;display:none;}
+.ferr.show{display:block;}
+.fhint{font-size:0.7rem;color:var(--muted);margin-top:3px;}
+.type-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.type-btn{padding:12px;border:1.5px solid var(--border);background:var(--surface2);color:var(--muted);border-radius:10px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.84rem;text-align:center;transition:all 0.2s;}
+.type-btn.sel{border-color:var(--orange);color:var(--orange);background:rgba(242,100,25,0.1);}
+.type-icon{font-size:1.3rem;display:block;margin-bottom:5px;}
+.pbtn{width:100%;background:var(--orange);color:#fff;border:none;padding:13px;border-radius:10px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:800;font-size:0.9rem;transition:background 0.2s;margin-top:8px;}
+.pbtn:hover{background:var(--orange2);}
+.pbtn:disabled{background:var(--surface2);color:var(--muted);cursor:not-allowed;}
+.pbtn.sec{background:transparent;border:1.5px solid var(--border);color:var(--muted);margin-top:6px;}
+.pbtn.sec:hover{border-color:var(--orange);color:var(--orange);background:transparent;}
+
+/* ORDER SUMMARY */
+.os-list{max-height:170px;overflow-y:auto;margin-bottom:12px;}
+.os-row{display:flex;justify-content:space-between;font-size:0.85rem;padding:5px 0;border-bottom:1px solid var(--border);color:var(--muted);}
+.os-row span:last-child{color:var(--yellow);font-weight:700;}
+.os-total{display:flex;justify-content:space-between;font-family:'Syne',sans-serif;font-weight:800;font-size:0.98rem;color:var(--yellow);padding-top:9px;}
+.detail-box{margin-top:11px;font-size:0.81rem;color:var(--muted);background:var(--surface2);border-radius:8px;padding:11px;line-height:1.85;}
+.detail-box b{color:var(--text);}
+
+/* NON-REFUND BOX */
+.nr-box{background:rgba(239,35,60,0.07);border:1.5px solid rgba(239,35,60,0.28);border-radius:10px;padding:15px;margin-top:14px;}
+.nr-title{font-family:'Syne',sans-serif;font-weight:800;font-size:0.88rem;color:var(--red);margin-bottom:8px;}
+.nr-list{font-size:0.79rem;color:#FFAAAA;line-height:1.75;padding-left:14px;}
+.nr-list li{margin-bottom:3px;}
+.nr-check{display:flex;align-items:flex-start;gap:9px;margin-top:13px;cursor:pointer;}
+.nr-check input[type=checkbox]{width:17px;height:17px;accent-color:var(--red);cursor:pointer;flex-shrink:0;margin-top:1px;}
+.nr-check span{font-size:0.79rem;color:var(--text);line-height:1.5;font-weight:600;}
+
+/* UPI */
+.upi-box{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center;margin-bottom:14px;}
+.upi-qr{width:165px;height:165px;margin:0 auto 12px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:9px;}
+.upi-qr svg{width:100%;height:100%;}
+.upi-id{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--yellow);}
+.upi-name{font-size:0.77rem;color:var(--muted);margin-bottom:2px;}
+.upi-amt{font-family:'Syne',sans-serif;font-size:1.65rem;font-weight:800;color:var(--orange);margin:9px 0 2px;}
+.upi-warn{font-size:0.7rem;color:var(--red);font-weight:700;}
+.steps-box{margin-bottom:14px;}
+.step-row{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start;}
+.snum{width:20px;height:20px;border-radius:50%;background:var(--orange);color:#fff;font-size:0.65rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.stxt{font-size:0.8rem;color:var(--muted);line-height:1.5;}
+.stxt b{color:var(--text);}
+
+/* UPLOAD */
+.upload-zone{border:2px dashed rgba(242,100,25,0.3);border-radius:10px;padding:24px 16px;text-align:center;cursor:pointer;transition:all 0.2s;background:rgba(242,100,25,0.02);position:relative;margin-bottom:12px;}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--orange);background:rgba(242,100,25,0.07);}
+.upload-zone.has-file{border-color:var(--green);background:rgba(6,214,160,0.05);}
+.upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.u-icon{font-size:2rem;margin-bottom:7px;}
+.u-title{font-weight:800;font-size:0.88rem;color:var(--text);margin-bottom:3px;}
+.u-sub{font-size:0.73rem;color:var(--muted);}
+.prev-img{width:100%;max-height:190px;object-fit:contain;border-radius:7px;margin-top:8px;border:1px solid var(--border);}
+.rm-img{display:inline-block;margin-top:6px;font-size:0.73rem;color:var(--red);cursor:pointer;font-weight:700;}
+.rm-img:hover{text-decoration:underline;}
+
+/* PENDING SCREEN */
+.pending-box{text-align:center;padding:14px 0;}
+.p-icon{font-size:3.5rem;margin-bottom:12px;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.pending-box h3{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;color:var(--yellow);margin-bottom:7px;}
+.pending-box p{color:var(--muted);font-size:0.86rem;line-height:1.7;}
+.oid-box{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:800;color:var(--yellow);background:var(--surface2);display:inline-block;padding:7px 18px;border-radius:8px;margin:11px 0;letter-spacing:2px;border:1px solid var(--border);}
+.await-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(242,100,25,0.1);border:1px solid rgba(242,100,25,0.25);color:var(--orange);padding:5px 14px;border-radius:20px;font-size:0.77rem;font-weight:800;margin-top:6px;}
+.new-order-btn{width:100%;background:var(--surface2);color:var(--text);border:1px solid var(--border);padding:12px;border-radius:10px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:800;font-size:0.9rem;margin-top:16px;transition:all 0.2s;}
+.new-order-btn:hover{border-color:var(--orange);color:var(--orange);}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface);border:1px solid var(--orange);color:var(--text);padding:10px 20px;border-radius:30px;font-size:0.85rem;font-weight:700;z-index:600;transition:transform 0.3s;display:flex;align-items:center;gap:7px;pointer-events:none;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.tok{border-color:var(--green);}
+.toast.terr{border-color:var(--red);}
+
+@media(max-width:700px){.sidebar{display:none;}.items-grid{grid-template-columns:1fr;}.search-box{display:none;}.menu-main{padding:14px;}.topbar{padding:11px 14px;}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo">Chick<span>&</span>Rolls</div>
+  <div class="nav-right">
+    <div class="search-box"><span>🔍</span><input type="text" placeholder="Search dishes…" oninput="filterSearch(this.value)"></div>
+    <button class="cart-btn" onclick="openCart()">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Order Fresh, Pick Up Hot 🔥</h1>
+  <p>Browse → Cart → Pay UPI → Upload Screenshot → Admin Approves → Collect</p>
+  <div class="hero-tags">
+    <span class="hero-tag">🏪 Dine-in & Takeaway</span>
+    <span class="hero-tag">⚡ 15–20 mins</span>
+    <span class="hero-tag">📱 UPI Payment</span>
+    <span class="hero-tag">🔍 Screenshot Verified</span>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+  <div class="sidebar"><div class="sidebar-label">Categories</div><div id="sidebarCats"></div></div>
+  <div class="menu-main">
+    <div class="filter-bar">
+      <div class="veg-toggle" id="vegToggle" onclick="toggleVeg()"><span class="vdot"></span> Veg Only</div>
+      <span style="font-size:0.78rem;color:var(--muted)" id="filterInfo"></span>
+    </div>
+    <div id="menuContent"></div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-hdr"><h2>Your Cart 🛒</h2><button class="xbtn" onclick="closeCart()">✕</button></div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div id="cartSummary"></div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="startCheckout()" disabled>Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-hdr"><h3 id="modalTitle">Your Details</h3><button class="xbtn" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+
+      <!-- STEP INDICATOR -->
+      <div class="step-bar">
+        <div class="sdot active" id="sd1">1</div><div class="sline" id="sl1"></div>
+        <div class="sdot" id="sd2">2</div><div class="sline" id="sl2"></div>
+        <div class="sdot" id="sd3">3</div><div class="sline" id="sl3"></div>
+        <div class="sdot" id="sd4">✓</div>
+      </div>
+
+      <!-- STEP 1: Details -->
+      <div class="mstep active" id="step1">
+        <div class="type-btns">
+          <div class="type-btn sel" id="tPickup" onclick="selType('pickup')"><span class="type-icon">🥡</span>Takeaway</div>
+          <div class="type-btn" id="tDine" onclick="selType('dine')"><span class="type-icon">🍽️</span>Dine-in</div>
+        </div>
+        <div class="fg">
+          <label>Full Name *</label>
+          <input type="text" id="custName" placeholder="e.g. Rahul Sharma" oninput="lv('custName','nameErr',v=>v.trim().length>=2&&/^[a-zA-Z\s'.]+$/.test(v.trim()))">
+          <div class="ferr" id="nameErr">Letters only, minimum 2 characters</div>
+        </div>
+        <div class="fg">
+          <label>Mobile Number *</label>
+          <input type="tel" id="custPhone" placeholder="10-digit mobile" maxlength="10" oninput="lv('custPhone','phoneErr',v=>/^[6-9]\d{9}$/.test(v.trim()))">
+          <div class="ferr" id="phoneErr">Must start with 6–9, exactly 10 digits, no spaces</div>
+          <div class="fhint">Enter without +91 or spaces</div>
+        </div>
+        <div class="fg" id="tableGrp" style="display:none">
+          <label>Table Number</label>
+          <input type="text" id="custTable" placeholder="e.g. 4">
+        </div>
+        <div class="fg">
+          <label>Special Instructions <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+          <input type="text" id="custNote" placeholder="Extra spicy, no onions…">
+        </div>
+        <button class="pbtn" onclick="toStep2()">Review Order →</button>
+      </div>
+
+      <!-- STEP 2: Summary + Non-Refund Policy -->
+      <div class="mstep" id="step2">
+        <div class="os-list" id="osList"></div>
+        <div class="os-total"><span>Total to Pay</span><span id="osTotal"></span></div>
+        <div class="detail-box" id="detailBox"></div>
+
+        <div class="nr-box">
+          <div class="nr-title">⚠️ No Refund Policy — Please Read</div>
+          <ul class="nr-list">
+            <li>All UPI payments are <b>strictly non-refundable</b> once submitted.</li>
+            <li>Orders <b>cannot be cancelled</b> after payment is made.</li>
+            <li>Ensure your order and details are correct before paying.</li>
+            <li>For genuine issues, speak to restaurant staff in person.</li>
+          </ul>
+          <label class="nr-check">
+            <input type="checkbox" id="refundCk" onchange="document.getElementById('payProceedBtn').disabled=!this.checked">
+            <span>I understand all payments are non-refundable and my order cannot be cancelled after payment is submitted.</span>
+          </label>
+        </div>
+
+        <button class="pbtn" id="payProceedBtn" onclick="toStep3()" disabled style="margin-top:14px">I Agree — Proceed to Pay →</button>
+        <button class="pbtn sec" onclick="toStep(1)">← Edit Details</button>
+      </div>
+
+      <!-- STEP 3: UPI + Screenshot Upload -->
+      <div class="mstep" id="step3">
+        <div class="upi-box">
+          <div class="upi-qr">
+            <!-- ✏️ REPLACE THIS SVG with your real QR: <img src="your-qr.png" style="width:100%;height:100%;border-radius:4px"> -->
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <rect width="100" height="100" fill="white"/>
+              <rect x="5" y="5" width="28" height="28" rx="3" fill="#111"/><rect x="8" y="8" width="22" height="22" rx="2" fill="white"/><rect x="11" y="11" width="16" height="16" rx="1" fill="#111"/>
+              <rect x="67" y="5" width="28" height="28" rx="3" fill="#111"/><rect x="70" y="8" width="22" height="22" rx="2" fill="white"/><rect x="73" y="11" width="16" height="16" rx="1" fill="#111"/>
+              <rect x="5" y="67" width="28" height="28" rx="3" fill="#111"/><rect x="8" y="70" width="22" height="22" rx="2" fill="white"/><rect x="11" y="73" width="16" height="16" rx="1" fill="#111"/>
+              <rect x="40" y="5" width="5" height="5" fill="#111"/><rect x="48" y="5" width="5" height="5" fill="#111"/><rect x="56" y="5" width="5" height="5" fill="#111"/>
+              <rect x="40" y="13" width="5" height="5" fill="#111"/><rect x="56" y="13" width="5" height="5" fill="#111"/><rect x="44" y="21" width="5" height="5" fill="#111"/><rect x="52" y="21" width="5" height="5" fill="#111"/>
+              <rect x="5" y="40" width="5" height="5" fill="#111"/><rect x="13" y="40" width="5" height="5" fill="#111"/><rect x="21" y="40" width="5" height="5" fill="#111"/>
+              <rect x="5" y="48" width="5" height="5" fill="#111"/><rect x="21" y="48" width="5" height="5" fill="#111"/>
+              <rect x="5" y="56" width="5" height="5" fill="#111"/><rect x="13" y="56" width="5" height="5" fill="#111"/>
+              <rect x="40" y="40" width="5" height="5" fill="#111"/><rect x="48" y="40" width="5" height="5" fill="#111"/><rect x="56" y="40" width="5" height="5" fill="#111"/><rect x="64" y="40" width="5" height="5" fill="#111"/><rect x="72" y="40" width="5" height="5" fill="#111"/><rect x="80" y="40" width="5" height="5" fill="#111"/><rect x="88" y="40" width="5" height="5" fill="#111"/>
+              <rect x="40" y="48" width="5" height="5" fill="#111"/><rect x="64" y="48" width="5" height="5" fill="#111"/><rect x="88" y="48" width="5" height="5" fill="#111"/>
+              <rect x="40" y="56" width="5" height="5" fill="#111"/><rect x="48" y="56" width="5" height="5" fill="#111"/><rect x="56" y="56" width="5" height="5" fill="#111"/><rect x="72" y="56" width="5" height="5" fill="#111"/><rect x="80" y="56" width="5" height="5" fill="#111"/>
+              <rect x="40" y="64" width="5" height="5" fill="#111"/><rect x="56" y="64" width="5" height="5" fill="#111"/><rect x="72" y="64" width="5" height="5" fill="#111"/><rect x="88" y="64" width="5" height="5" fill="#111"/>
+              <rect x="40" y="72" width="5" height="5" fill="#111"/><rect x="48" y="72" width="5" height="5" fill="#111"/><rect x="64" y="72" width="5" height="5" fill="#111"/><rect x="80" y="72" width="5" height="5" fill="#111"/>
+              <rect x="40" y="80" width="5" height="5" fill="#111"/><rect x="56" y="80" width="5" height="5" fill="#111"/><rect x="64" y="80" width="5" height="5" fill="#111"/><rect x="88" y="80" width="5" height="5" fill="#111"/>
+              <rect x="40" y="88" width="5" height="5" fill="#111"/><rect x="48" y="88" width="5" height="5" fill="#111"/><rect x="72" y="88" width="5" height="5" fill="#111"/><rect x="80" y="88" width="5" height="5" fill="#111"/>
+              <text x="50" y="97" text-anchor="middle" font-size="4" fill="#F26419" font-family="sans-serif">SCAN TO PAY</text>
+            </svg>
+          </div>
+          <div class="upi-name">Chick &amp; Rolls Restaurant</div>
+          <div class="upi-id">chickrolls@upi</div>
+          <div class="upi-amt" id="upiAmt"></div>
+          <div class="upi-warn">⚠️ Pay EXACT amount — do not modify</div>
+        </div>
+
+        <div class="steps-box">
+          <div class="step-row"><div class="snum">1</div><div class="stxt">Open <b>GPay / PhonePe / Paytm / BHIM</b> and scan the QR or pay to <b style="color:var(--yellow)">chickrolls@upi</b></div></div>
+          <div class="step-row"><div class="snum">2</div><div class="stxt">Enter exact amount: <b style="color:var(--yellow)" id="amtInline"></b> — don't change it</div></div>
+          <div class="step-row"><div class="snum">3</div><div class="stxt">After payment succeeds, <b>take a screenshot</b> of the success screen showing amount &amp; transaction ID</div></div>
+          <div class="step-row"><div class="snum">4</div><div class="stxt">Upload the screenshot below. Admin will verify and confirm your order.</div></div>
+        </div>
+
+        <!-- UPLOAD ZONE -->
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" accept="image/*" id="fileInput" onchange="onFileSelect(this)">
+          <div id="uploadContent">
+            <div class="u-icon">📸</div>
+            <div class="u-title">Upload Payment Screenshot</div>
+            <div class="u-sub">Tap to select or drag image here · JPG / PNG · Max 5MB</div>
+          </div>
+        </div>
+        <div class="ferr" id="uploadErr">⚠️ Screenshot is required — we cannot verify your payment without it</div>
+
+        <button class="pbtn" onclick="submitOrder()">Submit Order for Verification →</button>
+        <button class="pbtn sec" onclick="toStep(2)">← Back</button>
+      </div>
+
+      <!-- STEP 4: Awaiting Approval -->
+      <div class="mstep" id="step4">
+        <div class="pending-box">
+          <div class="p-icon">⏳</div>
+          <h3>Order Submitted!</h3>
+          <p>Your screenshot has been received.<br>Your order is <b style="color:var(--yellow)">awaiting admin verification</b>.</p>
+          <div class="oid-box" id="confirmedId"></div>
+          <div class="await-badge">🕐 Awaiting Verification</div>
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:14px;line-height:1.7;">
+            Once our staff verifies your payment screenshot, your order will be confirmed and prepared.<br>
+            <b style="color:var(--text)">Show your Order ID at the counter.</b>
+          </p>
+          <p style="font-size:0.73rem;color:var(--red);margin-top:10px;">⚠️ Reminder: All payments are non-refundable once submitted.</p>
+          <button class="new-order-btn" onclick="resetAll()">Place Another Order</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="ti"></span><span id="tm"></span></div>
+
+<script>
+const MENU=[
+  {cat:"Fried Rice",icon:"🍚",items:[{name:"Veg Fried Rice",price:80,veg:true},{name:"Egg Fried Rice",price:90,veg:false},{name:"Egg Chicken Fried Rice",price:110,veg:false},{name:"Paneer Fried Rice",price:120,veg:true},{name:"Mix Fried Rice",price:170,veg:false},{name:"Triple Schezwan Rice",price:130,veg:false},{name:"Schezwan Chicken Rice",price:120,veg:false},{name:"Basanti Polau",price:100,veg:true},{name:"Bengali Fried Rice",price:130,veg:false}]},
+  {cat:"Bread",icon:"🫓",items:[{name:"Regular Alu Paratha",price:60,veg:true},{name:"Cheese Alu Paratha",price:90,veg:true},{name:"Laccha Paratha",price:50,veg:true},{name:"Butter Tawa Naan",price:50,veg:true},{name:"Naan Puri",price:50,veg:true},{name:"Paneer Kulcha",price:70,veg:true},{name:"Chicken Kulcha",price:70,veg:false}]},
+  {cat:"Rolls",icon:"🌯",items:[{name:"Egg Roll",price:70,veg:false},{name:"Chicken Roll",price:80,veg:false},{name:"Egg Chicken Roll",price:90,veg:false},{name:"Paneer Roll",price:90,veg:true},{name:"Crispy Chicken Roll",price:100,veg:false},{name:"Chili Chicken Roll",price:120,veg:false},{name:"Chicken Kabab Roll",price:149,veg:false},{name:"Chicken Tikka Roll",price:149,veg:false},{name:"Chicken Swarma",price:149,veg:false}]},
+  {cat:"Wraps",icon:"🫔",items:[{name:"Chicken Wrap",price:90,veg:false},{name:"Chicken & Fries Wrap",price:110,veg:false},{name:"Tandoori Cheese Chicken Wrap",price:120,veg:false},{name:"Cheese Chicken Wrap",price:120,veg:false},{name:"Mexican Cheese Chicken Wrap",price:120,veg:false},{name:"Chicken Roll Spl Wrap V/Nv",price:149,veg:false},{name:"Paneer Wrap",price:120,veg:true}]},
+  {cat:"Momo",icon:"🥟",items:[{name:"Veg Deep Fried / Steam Momo",price:80,veg:true},{name:"Chicken Deep Fried / Steam Momo",price:80,veg:false},{name:"Gondhoraj Chicken Momo",price:100,veg:false},{name:"Chicken Crispy Momos",price:100,veg:false},{name:"Chicken Pizza Momos",price:149,veg:false},{name:"Butter Chicken Momos",price:120,veg:false},{name:"Crispy Honey Chili Momo",price:120,veg:false}]},
+  {cat:"Chowmein",icon:"🍜",items:[{name:"Chicken Thupka",price:99,veg:false},{name:"Veg Chowmein",price:80,veg:true},{name:"Egg Chow",price:90,veg:false},{name:"Egg Chicken Chow",price:110,veg:false},{name:"Paneer Chowmein",price:120,veg:true},{name:"Schezwan Chowmein",price:120,veg:false},{name:"Mix Chowmein",price:170,veg:false}]},
+  {cat:"Fried Chicken",icon:"🍗",items:[{name:"Chatpata Chicken Popcorn",price:120,veg:false},{name:"Peri Peri Chicken Popcorn",price:130,veg:false},{name:"Cheesy Chicken Popcorn",price:130,veg:false},{name:"Cheese Chicken Shots",price:120,veg:false},{name:"Crispy Leg 1pc",price:70,veg:false},{name:"Crispy Wings 1pc",price:60,veg:false},{name:"Hot Wings 5pcs",price:149,veg:false},{name:"Boneless Strip 3pcs",price:120,veg:false},{name:"Chicken Dynamite",price:149,veg:false},{name:"Chicken Nuggets 5pcs",price:120,veg:false},{name:"Veg Cutlet 3pcs",price:100,veg:true},{name:"Steam Chicken Leg",price:80,veg:false},{name:"Chicken Kabiraji",price:149,veg:false},{name:"Chicken Cutlet",price:99,veg:false},{name:"Cheese Chicken Stick",price:120,veg:false},{name:"Chicken Alakeiv with Sauteed Vegies",price:220,veg:false}]},
+  {cat:"Tandoori",icon:"🔥",items:[{name:"Tandoori Chicken Half",price:249,veg:false},{name:"Tandoori Chicken Full",price:499,veg:false},{name:"Paneer Tikka",price:180,veg:true},{name:"Tandoori Leg (L)",price:150,veg:false},{name:"Tandoori Leg (S)",price:70,veg:false},{name:"Seekh Kabab",price:120,veg:false},{name:"Chicken Tikka",price:180,veg:false},{name:"Chicken Malai Tikka",price:199,veg:false},{name:"Aslam Butter Chicken",price:220,veg:false}]},
+  {cat:"Veg Snacks",icon:"🍟",items:[{name:"French Fry",price:100,veg:true},{name:"Peri Peri Fry",price:120,veg:true},{name:"Cheesy French Fry",price:120,veg:true},{name:"Cheese Overloaded Fry",price:150,veg:true},{name:"Baked French Fry",price:180,veg:true},{name:"Chicken Loaded Fries",price:199,veg:false},{name:"Paneer Fingers",price:149,veg:true},{name:"Crispy Chili Babycorn",price:180,veg:true},{name:"Crispy Corn",price:120,veg:true},{name:"Butter Corn",price:100,veg:true}]},
+  {cat:"Chinese Snacks",icon:"🥢",items:[{name:'Paneer "65"',price:199,veg:true},{name:'Gobi "65"',price:149,veg:true},{name:"Chicken Lolipop",price:180,veg:false},{name:'Chicken "65"',price:199,veg:false},{name:"Garlic Chicken",price:199,veg:false},{name:"Schezwan Chicken",price:199,veg:false},{name:"Chicken Dry Fry",price:180,veg:false},{name:"Honey Chicken",price:199,veg:false},{name:"Chili Potato",price:199,veg:true},{name:"Schezwan Chili Potato Shots",price:199,veg:true}]},
+  {cat:"Combos",icon:"🎉",items:[{name:"Basanti Pulao with Kosa",price:149,veg:false},{name:"Chinese Non-Veg Sizzler",price:249,veg:false},{name:"Egg Fried Rice with Kosa/Chili Chicken",price:149,veg:false},{name:"Egg Chowmein with Chili Chicken",price:149,veg:false},{name:"Sizzling Chelow Kabab",price:249,veg:false}]},
+  {cat:"Burgers",icon:"🍔",items:[{name:"Veg Patty Burger",price:80,veg:true},{name:"Chicken Patty Burger",price:90,veg:false},{name:"Egg Chicken Burger",price:99,veg:false},{name:"Chicken & Fries Burger",price:110,veg:false},{name:"Tandoori Cheese Chicken Burger",price:120,veg:false},{name:"Double Cheese Chicken Burger",price:130,veg:false},{name:"Crunchy Chicken Burger",price:99,veg:false},{name:"Mexican Cheese Chicken Burger",price:120,veg:false},{name:"Schezwan Chicken Burger",price:110,veg:false}]},
+  {cat:"More Bites",icon:"🌮",items:[{name:"Chicken Taco",price:120,veg:false},{name:"Pav Bhaji",price:80,veg:true},{name:"Egg Bhurji Pav",price:90,veg:false},{name:"Chole Bhature",price:100,veg:true},{name:"Corn Dog",price:80,veg:true},{name:"Veg Spring Roll",price:99,veg:true},{name:"Chicken Spring Roll",price:99,veg:false},{name:"Chicken Crunchwich",price:120,veg:false},{name:"Chicken Sandwich",price:99,veg:false},{name:"Paneer Sandwich",price:99,veg:true}]},
+  {cat:"Veg Gravy",icon:"🥘",items:[{name:"Gobi Manchurian",price:150,veg:true},{name:"Chili Paneer",price:180,veg:true},{name:"Chili Mushroom",price:180,veg:true},{name:"Paneer Chana Masala",price:180,veg:true},{name:"Paneer Do Peyaja",price:220,veg:true},{name:"Butter Paneer",price:220,veg:true},{name:"Matar Paneer",price:220,veg:true},{name:"Mushroom Masala",price:220,veg:true},{name:"Sahi Paneer",price:220,veg:true},{name:"Paneer Kofta",price:220,veg:true},{name:"Navaratna Korma",price:249,veg:true}]},
+  {cat:"Non-Veg Gravy",icon:"🍲",items:[{name:"Chicken Varta",price:180,veg:false},{name:"Egg Lababdar",price:149,veg:false},{name:"Chicken Chana Masala",price:199,veg:false},{name:"Chicken Kosa",price:180,veg:false},{name:"Chicken Do Peyaja",price:220,veg:false},{name:"Chicken Lababdar Boneless",price:220,veg:false},{name:"Sahi Chicken",price:220,veg:false},{name:"Chicken Kofta",price:220,veg:false},{name:"Butter Chicken",price:220,veg:false},{name:"Chili Chicken Dry/Gravy",price:180,veg:false},{name:"Chicken Tikka Masala",price:249,veg:false}]},
+  {cat:"Mughlai",icon:"🫓",items:[{name:"Cheese Paneer Mughlai",price:120,veg:true},{name:"Egg Mughlai",price:80,veg:false},{name:"Chicken Mughlai",price:99,veg:false}]},
+  {cat:"Pasta",icon:"🍝",items:[{name:"Egg Chicken Cheese Pasta",price:100,veg:false},{name:"White Sauce Chicken Pasta",price:120,veg:false},{name:"Mushroom White Sauce Pasta",price:130,veg:true},{name:"Paneer White Sauce Pasta",price:120,veg:true},{name:"Red Sauce Chicken Pasta",price:120,veg:false},{name:"Baked Pasta",price:199,veg:true}]},
+  {cat:"Drinks & Desserts",icon:"🥤",items:[{name:"Elaichi Tea",price:30,veg:true},{name:"Coffee",price:40,veg:true},{name:"Cappuccino",price:60,veg:true},{name:"Creamy Coffee",price:50,veg:true},{name:"Coffee Mocha",price:70,veg:true},{name:"Caramel Coffee",price:70,veg:true},{name:"Hazelnut Coffee",price:70,veg:true},{name:"Hot Chocolate",price:70,veg:true},{name:"Cold Coffee",price:99,veg:true},{name:"Cold Mocha Choco",price:120,veg:true},{name:"Cold Butterscotch",price:120,veg:true},{name:"Cold Hazelnut",price:130,veg:true},{name:"Chocolate Shake",price:120,veg:true},{name:"Butterscotch Shake",price:120,veg:true},{name:"Oreo Shake",price:130,veg:true},{name:"Strawberry Shake",price:120,veg:true},{name:"Lassi",price:99,veg:true},{name:"Masala Sikenji",price:70,veg:true},{name:"Aam Panna",price:70,veg:true},{name:"Fresh Lime Mojito",price:70,veg:true},{name:"Orange Lime Mojito",price:70,veg:true},{name:"Blue Curacao",price:70,veg:true},{name:"Coke Ginger Mojito",price:70,veg:true},{name:"Masala Coke",price:70,veg:true},{name:"Masala Sprite",price:70,veg:true},{name:"Brownie with Ice Cream",price:120,veg:true}]},
+];
+
+let cart={}, vegOnly=false, orderType='pickup', screenshot=null;
+
+/* BUILD MENU */
+function buildMenu(){
+  document.getElementById('sidebarCats').innerHTML=MENU.map((c,i)=>`
+    <button class="cat-btn ${i===0?'active':''}" onclick="jumpTo('cat${i}',this)">${c.icon} ${c.cat}<span class="cat-count">${c.items.length}</span></button>`).join('');
+  document.getElementById('menuContent').innerHTML=MENU.map((c,ci)=>`
+    <div class="cat-section" id="cat${ci}">
+      <div class="cat-title">${c.icon} ${c.cat}</div>
+      <div class="items-grid">${c.items.map((it,ii)=>{
+        const k=`${ci}_${ii}`;
+        return `<div class="item-card ${it.veg?'isveg':'isnv'}" id="ic${k}">
+          <div class="item-left">${it.veg?'<span class="vi"></span>':'<span class="nvi"></span>'}
+            <div class="iname">${it.name}</div><div class="iprice">₹${it.price}</div></div>
+          <div id="ctrl${k}"><button class="add-btn" onclick="addItem('${k}','${it.name.replace(/'/g,"\\'")}',${it.price})">ADD</button></div>
+        </div>`;}).join('')}</div></div>`).join('');
+  document.getElementById('filterInfo').textContent=`${MENU.reduce((a,c)=>a+c.items.length,0)} items · ${MENU.length} categories`;
+}
+
+function jumpTo(id,btn){document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});}
+function toggleVeg(){vegOnly=!vegOnly;document.getElementById('vegToggle').classList.toggle('on',vegOnly);document.querySelectorAll('.item-card').forEach(c=>{c.style.display=(vegOnly&&c.classList.contains('isnv'))?'none':'';});}
+function filterSearch(q){q=q.toLowerCase();document.querySelectorAll('.cat-section').forEach(s=>{let any=false;s.querySelectorAll('.item-card').forEach(c=>{const m=!q||c.querySelector('.iname').textContent.toLowerCase().includes(q),vm=!vegOnly||c.classList.contains('isveg');c.style.display=(m&&vm)?'':'none';if(m&&vm)any=true;});s.style.display=any?'':'none';});}
+
+/* CART */
+function addItem(k,name,price){cart[k]=(cart[k]||0)+1;renderQty(k,name,price);updateCart();showToast('✅',`${name} added`,'tok');}
+function chQty(k,name,price,d){cart[k]=(cart[k]||0)+d;if(cart[k]<=0){delete cart[k];renderAdd(k,name,price);}else renderQty(k,name,price);updateCart();}
+function renderQty(k,name,price){document.getElementById(`ctrl${k}`).innerHTML=`<div class="qty-ctl"><button class="qbtn" onclick="chQty('${k}','${name.replace(/'/g,"\\'")}',${price},-1)">−</button><span class="qnum">${cart[k]}</span><button class="qbtn" onclick="chQty('${k}','${name.replace(/'/g,"\\'")}',${price},1)">+</button></div>`;}
+function renderAdd(k,name,price){document.getElementById(`ctrl${k}`).innerHTML=`<button class="add-btn" onclick="addItem('${k}','${name.replace(/'/g,"\\'")}',${price})">ADD</button>`;}
+function getItems(){return Object.entries(cart).map(([k,qty])=>{const[ci,ii]=k.split('_').map(Number);const it=MENU[ci].items[ii];return{k,name:it.name,price:it.price,qty,sub:it.price*qty};});}
+function getTotal(){return getItems().reduce((a,i)=>a+i.sub,0);}
+function updateCart(){
+  const items=getItems(),total=getTotal(),count=items.reduce((a,i)=>a+i.qty,0);
+  document.getElementById('cartCount').textContent=count;
+  document.getElementById('cartBody').innerHTML=!items.length
+    ?`<div class="cart-empty-state"><div class="ei">🛒</div><p>Cart is empty</p></div>`
+    :items.map(i=>`<div class="cart-item-row"><div class="qty-ctl" style="transform:scale(0.88)"><button class="qbtn" onclick="chQty('${i.k}','${i.name.replace(/'/g,"\\'")}',${i.price},-1)">−</button><span class="qnum">${i.qty}</span><button class="qbtn" onclick="chQty('${i.k}','${i.name.replace(/'/g,"\\'")}',${i.price},1)">+</button></div><span class="cin">${i.name}</span><span class="cip">₹${i.sub}</span></div>`).join('');
+  document.getElementById('cartSummary').innerHTML=items.length?`<div class="srow"><span>Subtotal (${count} items)</span><span>₹${total}</span></div><div class="srow tot"><span>Total</span><span>₹${total}</span></div>`:'';
+  document.getElementById('checkoutBtn').disabled=!items.length;
+}
+function openCart(){document.getElementById('cartOverlay').classList.add('open');document.getElementById('cartDrawer').classList.add('open');}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('open');document.getElementById('cartDrawer').classList.remove('open');}
+
+/* VALIDATION */
+function lv(id,errId,fn){const v=document.getElementById(id).value;const ok=fn(v);document.getElementById(id).className=v?(ok?'ok':'err'):'';document.getElementById(errId).className='ferr'+(v&&!ok?' show':'');return ok&&v.trim().length>0;}
+function chkName(){return lv('custName','nameErr',v=>v.trim().length>=2&&/^[a-zA-Z\s'.]+$/.test(v.trim()));}
+function chkPhone(){return lv('custPhone','phoneErr',v=>/^[6-9]\d{9}$/.test(v.trim()));}
+
+/* FILE UPLOAD */
+function onFileSelect(inp){
+  const file=inp.files[0];
+  if(!file)return;
+  if(!file.type.startsWith('image/')){showToast('❌','Please upload an image file','terr');inp.value='';return;}
+  if(file.size>5*1024*1024){showToast('❌','File too large — max 5MB','terr');inp.value='';return;}
+  const r=new FileReader();
+  r.onload=e=>{
+    screenshot=e.target.result;
+    document.getElementById('uploadZone').classList.add('has-file');
+    document.getElementById('uploadContent').innerHTML=`<img src="${screenshot}" class="prev-img" alt="Payment screenshot"><span class="rm-img" onclick="clearFile(event)">✕ Remove &amp; re-upload</span>`;
+    document.getElementById('uploadErr').className='ferr';
+    showToast('✅','Screenshot uploaded!','tok');
+  };
+  r.readAsDataURL(file);
+}
+function clearFile(e){
+  if(e)e.stopPropagation();
+  screenshot=null;
+  document.getElementById('uploadZone').classList.remove('has-file');
+  document.getElementById('uploadContent').innerHTML=`<div class="u-icon">📸</div><div class="u-title">Upload Payment Screenshot</div><div class="u-sub">Tap to select or drag image here · JPG / PNG · Max 5MB</div>`;
+  document.getElementById('fileInput').value='';
+}
+
+/* CHECKOUT STEPS */
+function startCheckout(){closeCart();document.getElementById('modalOverlay').classList.add('open');toStep(1);}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');}
+
+function toStep(n){
+  document.querySelectorAll('.mstep').forEach((s,i)=>s.classList.toggle('active',i===n-1));
+  const titles=['Your Details','Review & Policy','UPI Payment','Order Submitted'];
+  document.getElementById('modalTitle').textContent=titles[n-1];
+  [1,2,3,4].forEach(i=>{
+    const d=document.getElementById(`sd${i}`);if(d)d.className='sdot'+(i<n?' done':i===n?' active':'');
+    if(i<4){const l=document.getElementById(`sl${i}`);if(l)l.className='sline'+(i<n?' done':'');}
+  });
+}
+
+function selType(t){
+  orderType=t;
+  document.getElementById('tPickup').classList.toggle('sel',t==='pickup');
+  document.getElementById('tDine').classList.toggle('sel',t==='dine');
+  document.getElementById('tableGrp').style.display=t==='dine'?'block':'none';
+}
+
+function toStep2(){
+  if(!document.getElementById('custName').value.trim()){showToast('❌','Name is required','terr');document.getElementById('custName').focus();return;}
+  if(!chkName()){showToast('❌','Enter a valid name — letters only','terr');return;}
+  if(!document.getElementById('custPhone').value.trim()){showToast('❌','Phone number is required','terr');document.getElementById('custPhone').focus();return;}
+  if(!chkPhone()){showToast('❌','Enter a valid 10-digit number starting with 6–9','terr');return;}
+  const items=getItems(),table=document.getElementById('custTable').value.trim(),note=document.getElementById('custNote').value.trim();
+  document.getElementById('osList').innerHTML=items.map(i=>`<div class="os-row"><span>${i.qty}× ${i.name}</span><span>₹${i.sub}</span></div>`).join('');
+  document.getElementById('osTotal').textContent='₹'+getTotal();
+  document.getElementById('detailBox').innerHTML=`<b>Name:</b> ${document.getElementById('custName').value.trim()}<br><b>Phone:</b> +91 ${document.getElementById('custPhone').value.trim()}<br><b>Type:</b> ${orderType==='pickup'?'Takeaway':'Dine-in'+(table?' (Table '+table+')':'')}${note?`<br><b>Note:</b> ${note}`:''}`;
+  document.getElementById('refundCk').checked=false;
+  document.getElementById('payProceedBtn').disabled=true;
+  toStep(2);
+}
+
+function toStep3(){
+  const amt=getTotal();
+  document.getElementById('upiAmt').textContent='₹'+amt;
+  document.getElementById('amtInline').textContent='₹'+amt;
+  clearFile(null);
+  toStep(3);
+}
+
+function submitOrder(){
+  if(!screenshot){
+    document.getElementById('uploadErr').className='ferr show';
+    showToast('❌','Upload your payment screenshot to continue','terr');
+    return;
+  }
+  const oid='CR'+Date.now().toString().slice(-6);
+  const order={
+    id:oid,
+    timestamp:new Date().toISOString(),
+    name:document.getElementById('custName').value.trim(),
+    phone:'+91 '+document.getElementById('custPhone').value.trim(),
+    type:orderType==='pickup'?'Takeaway':'Dine-in'+(document.getElementById('custTable').value.trim()?' (Table '+document.getElementById('custTable').value.trim()+')':''),
+    note:document.getElementById('custNote').value.trim(),
+    items:getItems().map(i=>({name:i.name,qty:i.qty,price:i.price,subtotal:i.sub})),
+    total:getTotal(),
+    screenshot:screenshot,
+    status:'Awaiting Approval',
+    nonRefundAcknowledged:true
+  };
+  try{const ex=JSON.parse(localStorage.getItem('cr_orders')||'[]');ex.unshift(order);localStorage.setItem('cr_orders',JSON.stringify(ex));}catch(e){console.warn(e);}
+  document.getElementById('confirmedId').textContent='Order #'+oid;
+  toStep(4);
+}
+
+function resetAll(){
+  Object.keys(cart).forEach(k=>{const[ci,ii]=k.split('_').map(Number);renderAdd(k,MENU[ci].items[ii].name,MENU[ci].items[ii].price);});
+  cart={};screenshot=null;updateCart();
+  ['custName','custPhone','custNote','custTable'].forEach(id=>{const el=document.getElementById(id);el.value='';el.className='';});
+  selType('pickup');closeModal();
+}
+
+let tt;
+function showToast(icon,msg,cls=''){
+  const t=document.getElementById('toast');
+  document.getElementById('ti').textContent=icon+' ';
+  document.getElementById('tm').textContent=msg;
+  t.className='toast show '+(cls||'');
+  clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+buildMenu();updateCart();
+</script>
+</body>
+  </html>
